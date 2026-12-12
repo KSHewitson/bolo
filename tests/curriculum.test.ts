@@ -26,6 +26,26 @@ describe('curriculum', () => {
     }
   });
 
+  it('gives every prompt a suggested Banglish line in plain romanised text', () => {
+    const bad: string[] = [];
+    for (const u of UNITS)
+      for (const s of u.sentences)
+        if (!/^[a-z0-9 ,.?!'\-/…]+$/.test(s.bn.replace(/___|UPI/g, '')) || !s.bn.trim()) bad.push(`${s.id}: ${s.bn}`);
+    expect(bad).toEqual([]);
+  });
+
+  it('uses the right "you" in the suggested Banglish', () => {
+    const wrong: Record<string, RegExp> = {
+      tumi: /\b(apni|apnar|apnake|tui|toke)\b/,
+      apni: /\b(tumi|tomar|tomake|tui|toke)\b/,
+      tui: /\b(apni|apnar|apnake|tumi|tomar|tomake)\b/,
+    };
+    const bad = UNITS.flatMap((u) => u.sentences)
+      .filter((s) => s.you && wrong[s.you]?.test(s.bn))
+      .map((s) => `${s.id} (${s.you}): ${s.bn}`);
+    expect(bad).toEqual([]);
+  });
+
   it('has no exact duplicate prompts with the same register', () => {
     const seen = new Map<string, string>();
     const dups: string[] = [];

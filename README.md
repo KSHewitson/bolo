@@ -3,7 +3,7 @@
 A phone app for learning Kolkata Bengali with a native speaker. She records the Bengali for each sentence, and you revise it with spaced repetition.
 
 - **Course:** 39 units (beginner A1 to intermediate B1, plus bonus topics) with about 600 English prompts. Each unit has a can-do goal and grammar notes, and every "you" is tagged with which Bengali "you" it needs (tumi / apni / tui).
-- **Lessons:** she reads a prompt, types the Bengali in Banglish and records it. Prompts can be reworded or skipped, and you can add sentences of your own on any topic.
+- **Lessons:** she reads a prompt, corrects the suggested Banglish so it matches what she says, and records it. Prompts can be reworded or skipped, and you can add sentences of your own on any topic.
 - **Recap:** *Practise speaking* (see the English, say it, reveal her audio, mark yourself), *Listening drill* (hear it, work out the meaning) and *Test me* (she quizzes you on what the app picks). Sentences you miss come back sooner.
 - **Audio:** playback at 0.5× / 0.75× / 1× with the pitch kept natural, plus a repeat loop for shadowing.
 - **Grammar:** notes for every unit, plus reference pages (pronunciation guide, pronouns, all tenses, common verbs, negatives).
@@ -12,7 +12,7 @@ A phone app for learning Kolkata Bengali with a native speaker. She records the 
 ## Using it
 
 1. Open the site on your Android phone in Chrome, then use **⋮ → Install app** (or the *Install Bolo* card on the Today screen).
-2. **Lesson:** Today → *Start lesson*. For each prompt she types the Banglish, taps the mic, speaks and taps stop. It plays back straight away. Re-record if needed, then *Save & next*.
+2. **Lesson:** Today → *Start lesson*. For each prompt she checks the suggested Banglish (editing it to match how she says it), taps the mic, speaks and taps stop. It plays back straight away. Re-record if needed, then *Save & next*.
 3. **Between lessons:** Today → *Practise speaking* or *Listening drill*, about 5 to 10 minutes a day.
 4. **Next lesson:** start with *Test me*. She reads the English out and marks your answer. She can add pronunciation notes as she goes.
 
@@ -79,4 +79,4 @@ The microphone needs HTTPS or `localhost`, so to test recording on the phone, us
 
 ### Editing the course
 
-Sentence ids are positional (`hello-1`, `hello-2`, …), and recordings are linked to them, so **only append** new prompts to the end of a unit. Never reorder or delete prompts. Rewording a prompt is fine: each recording keeps the English it was made with.
+Sentence ids are positional (`hello-1`, `hello-2`, …), and recordings are linked to them, so **only append** new prompts to the end of a unit. Never reorder or delete prompts. Rewording a prompt is fine: each recording keeps the English it was made with. Each prompt is written as `[english, suggested banglish, you?, note?]`; the Banglish only prefills the recording form, and she corrects it before saving.

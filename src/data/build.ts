@@ -14,11 +14,12 @@ export function unit(spec: {
     title: spec.title,
     goal: spec.goal,
     grammar: spec.grammar.trim(),
-    sentences: spec.s.map((item, i) => {
-      const id = `${spec.id}-${i + 1}`;
-      if (typeof item === 'string') return { id, en: item };
-      const [en, you, note] = item;
-      return { id, en, ...(you ? { you } : {}), ...(note ? { note } : {}) };
-    }),
+    sentences: spec.s.map(([en, bn, you, note], i) => ({
+      id: `${spec.id}-${i + 1}`,
+      en,
+      bn,
+      ...(you ? { you } : {}),
+      ...(note ? { note } : {}),
+    })),
   };
 }

@@ -41,7 +41,7 @@ export function RecordScreen({ unitId, ids: givenIds, lesson }: Props) {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
-  const bnInput = useRef<HTMLInputElement>(null);
+  const bnInput = useRef<HTMLTextAreaElement>(null);
 
   const id = ids[idx];
   // undefined = still loading, null = not recorded yet. The result carries its id because a live
@@ -50,6 +50,7 @@ export function RecordScreen({ unitId, ids: givenIds, lesson }: Props) {
   const rec = loaded && loaded.id === id ? loaded.rec : undefined;
   const curriculum = getUnit(unitId)?.sentences.find((s) => s.id === id);
   const prompt: Prompt = curriculum ?? (rec ? { en: rec.en, you: rec.you, note: rec.note } : { en: '' });
+  const suggestion = curriculum?.bn ?? '';
 
   // Fill the form once per sentence, when its record has loaded.
   const filledFor = useRef<string | null>(null);
@@ -57,12 +58,12 @@ export function RecordScreen({ unitId, ids: givenIds, lesson }: Props) {
     if (rec === undefined || filledFor.current === id) return;
     filledFor.current = id;
     setEn(rec?.en || prompt.en);
-    setBn(rec?.bn ?? '');
+    setBn(rec?.bn || suggestion);
     setTip(rec?.tip ?? '');
     setShowTip(!!rec?.tip);
     setTake(null);
     setEditingEn(isAdd);
-  }, [id, rec, prompt.en, isAdd]);
+  }, [id, rec, prompt.en, suggestion, isAdd]);
 
   const hasAudio = !!take || !!rec?.hasAudio;
   const canSave = !saving && hasAudio && (!isAdd || en.trim().length > 0);
@@ -181,16 +182,28 @@ export function RecordScreen({ unitId, ids: givenIds, lesson }: Props) {
 
         <label className="field">
           <span>Bengali, as you'd write it in Banglish</span>
-          <input
+          <textarea
             ref={bnInput}
+            className="bn-input"
             value={bn}
-            onChange={(e) => setBn(e.target.value)}
+            rows={2}
+            onChange={(e) => setBn(e.target.value.replace(/\s*\n\s*/g, ' '))}
             placeholder="e.g. tumi kemon acho?"
             autoCapitalize="none"
             autoCorrect="off"
             autoComplete="off"
             spellCheck={false}
           />
+          {suggestion && bn === suggestion && (
+            <small className="field-hint">
+              The app's suggested spelling. Change it to match exactly what you say.
+            </small>
+          )}
+          {suggestion && bn !== suggestion && !rec?.bn && (
+            <button type="button" className="link-btn small" onClick={() => setBn(suggestion)}>
+              Restore the suggested spelling
+            </button>
+          )}
         </label>
 
         <RecordPanel

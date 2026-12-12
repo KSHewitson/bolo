@@ -16,7 +16,7 @@ export const REFERENCE: RefPage[] = [
 ### The audio matters most
 Banglish spelling is only a rough guide. There's no standard spelling, and several key Bengali sounds don't exist in English. Treat her recordings as the real thing and the spelling as a memory aid. Slow the audio to **0.5×** to hear the detail.
 
-The spellings in the grammar notes are the app's own. Hers will differ, and hers are the ones that count.
+The spellings in the grammar notes, and the suggested Banglish on each prompt, are the app's own. Hers will differ, and hers are the ones that count.
 
 ### Vowels: short and pure
 | letter | sounds like |
@@ -218,7 +218,7 @@ Swap in **tomar**, **or** or **apnar** for other people: **tomar ki bhalo lage?*
 ### A good lesson (30–40 min)
 1. **Test** (5–10 min): she runs *Test me* on whatever the app picks.
 2. **Read the grammar** for the next unit together (5 min).
-3. **Record** (15–20 min): she reads each English prompt, says it naturally, types it in Banglish and records it. You repeat it after her. Skip prompts that feel unnatural, and add your own.
+3. **Record** (15–20 min): she reads each English prompt, says it naturally, corrects the app's suggested Banglish to match what she said, and records it. You repeat it after her. Skip prompts that feel unnatural, and add your own.
 4. Between lessons, do **Practise** and **Listening drill** for 5–10 minutes a day.
 
 ### Tips

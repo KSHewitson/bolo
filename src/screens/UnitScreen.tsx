@@ -23,7 +23,7 @@ export function UnitScreen({ unitId }: { unitId: string }) {
   const extras = recs.filter((r) => r.unitId === unitId && r.custom).sort((a, b) => a.createdAt - b.createdAt);
   const rows: { s: Sentence; rec?: Rec }[] = [
     ...(unit?.sentences ?? []).map((s) => ({ s, rec: recMap.get(s.id) })),
-    ...extras.map((r) => ({ s: { id: r.id, en: r.en, you: r.you, note: r.note }, rec: r })),
+    ...extras.map((r) => ({ s: { id: r.id, en: r.en, bn: r.bn, you: r.you, note: r.note }, rec: r })),
   ];
   const recorded = rows.filter((r) => r.rec?.hasAudio);
   const remaining = unit ? remainingIds(unit, recMap, skippedSet) : [];

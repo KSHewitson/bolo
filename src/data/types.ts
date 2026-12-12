@@ -13,6 +13,8 @@ export interface Sentence {
   /** Stable id: `${unitId}-${n}`. Sentences are only ever appended to a unit, never reordered. */
   id: string;
   en: string;
+  /** The app's suggested Banglish. It prefills the recording form; what she saves is what counts. */
+  bn: string;
   you?: You;
   note?: string;
 }
@@ -37,5 +39,5 @@ export interface Stage {
   blurb: string;
 }
 
-/** Authoring shorthand: a plain string, or [english, you, note]. */
-export type SentenceSpec = string | [string, You | null, string?];
+/** Authoring shorthand: [english, suggested banglish, you, note]. */
+export type SentenceSpec = [en: string, bn: string, you?: You | null, note?: string];

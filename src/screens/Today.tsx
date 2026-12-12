@@ -59,7 +59,7 @@ export function Today() {
           <h3>How Bolo works</h3>
           <ol>
             <li>
-              <strong>In a lesson</strong>, she reads each English prompt, says it in Bengali, types it in Banglish and records it.
+              <strong>In a lesson</strong>, she reads each English prompt, says it in Bengali, fixes the suggested Banglish so it matches, and records it.
             </li>
             <li>
               <strong>Between lessons</strong>, you practise: say it out loud, reveal her recording, mark how you did. Slow it to 0.5× for tricky sounds.

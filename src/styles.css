@@ -553,6 +553,7 @@ code {
 }
 
 .field input,
+.field textarea,
 .prompt-input,
 .select,
 .search input {
@@ -566,6 +567,7 @@ code {
 }
 
 .field input:focus,
+.field textarea:focus,
 .prompt-input:focus,
 .select:focus {
   border-color: var(--red);
@@ -1215,6 +1217,23 @@ code {
 
 .prompt-en.big {
   font-size: 1.65rem;
+}
+
+.bn-input {
+  resize: none;
+  line-height: 1.4;
+  font-family: inherit;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.field .link-btn {
+  margin-top: 4px;
 }
 
 .prompt-input {
