@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#9e1c1c"/>
+  <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="#e8b84a" stroke-width="10"/>
+  <path d="M128 132h256a44 44 0 0 1 44 44v136a44 44 0 0 1-44 44H226l-74 58v-58h-24a44 44 0 0 1-44-44V176a44 44 0 0 1 44-44z" fill="#fbf6ee"/>
+  <text x="256" y="285" text-anchor="middle" font-family="Noto Sans Bengali, Noto Serif Bengali, sans-serif" font-weight="700" font-size="124" fill="#9e1c1c">বলো</text>
+</svg>
